@@ -3,54 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>طبرجل.. واحة العطاء والطبيعة | الجوف حكاية مكان</title>
+  <title>طبرجل | الجوف حكاية مكان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="sakaka.html">سكاكا</a></li>
-        <li><a href="dumat.html">دومة الجندل</a></li>
-        <li><a href="qurayyat.html">القريات</a></li>
-        <li><a href="tabarjal.html" class="active">طبرجل</a></li>
-        <li><a href="suwayr.html">صوير</a></li>
-      </ul>
+      <a href="index.html">الرئيسية</a>
+      <a href="sakaka.html">سكاكا</a>
+      <a href="dumat.html">دومة الجندل</a>
+      <a href="qurayyat.html">القريات</a>
+      <a href="tabarjal.html" class="active">طبرجل</a>
+      <a href="suwayr.html">صوير</a>
     </nav>
   </header>
 
-  <main>
-    <section class="city-intro">
-      <h1>طبرجل.. واحة العطاء والطبيعة</h1>
-      <h2>مقدمة:</h2>
+  <!-- الخلفية خلف الكلام -->
+  <section class="hero" style="background-image: url('tabarjal.JPEG');">
+    <div class="hero-overlay">
+      <h2>طبرجل..</h2>
+      <p>واحة العطاء والطبيعه</p>
+      </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>واحة زراعية خصبة في غرب الجوف وسلة غذاء المنطقة؛ تشتهر بوفرة خيراتها من المحاصيل وجمال طبيعتها البكر.</p>
     </section>
 
-    <section class="landmarks">
-      <article class="landmark">
+    <!-- المعالم -->
+    <section class="landmarks-section">
+
+      <div class="landmark-box">
         <h3>محمية الحرة:</h3>
-        <img src="harrah.JPEG" alt="محمية الحرة">
         <p>تُعد من أهم المحميات الطبيعية في المملكة، حيث تحتضن تنوعاً بيئياً وفطرياً فريداً وسط تكوينات بركانية وسهول واسعة تروي جمال الطبيعة البكر.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>الواحات الزراعية:</h3>
-        <img src="tabarjal.jpg" alt="الواحات الزراعية">
         <p>تمتد في طبرجل مساحات زراعية شاسعة جعلت منها سلة غذائية بارزة في المنطقة، وتشتهر بإنتاج أجود التمور وعلى رأسها تمرة «حلوة الجوف» الشهيرة التي تُعد رمزاً للضيافة الشمالية، إلى جانب بساتين الزيتون والفواكه.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>المتنزهات البرية:</h3>
-        <img src="wild-parks.JPEG" alt="المتنزهات البرية">
         <p>وجهات طبيعية هادئة يقصدها الزوار للاستمتاع بالأجواء المعتدلة وجمال الطبيعة الصحراوية خاصة في مواسم الربيع.</p>
-      </article>
+      </div>
+
     </section>
+
+    <!-- آراء الناس -->
+    <section class="opinions-section">
+      <h2>آراء الزوار</h2>
+      <div class="opinions-ticker">
+        <div class="opinions-track" id="opinionsTrack"></div>
+      </div>
+    </section>
+
+    <!-- العودة إلى الصفحة الرئيسية -->
+    <div class="back-home">
+      <a href="index.html" class="btn-back">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود عرض الآراء المتحركة لمدينة طبرجل -->
+  <script>
+    const opinions = JSON.parse(localStorage.getItem('opinions_tabarjal')) || [];
+    const track = document.getElementById('opinionsTrack');
+
+    if (opinions.length > 0) {
+      const itemsToRender = opinions.length > 1 ? opinions.concat(opinions) : opinions;
+      itemsToRender.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'opinion-card';
+        card.innerHTML = '<h4>' + item.name + '</h4><p>' + item.text + '</p>';
+        track.appendChild(card);
+      });
+    }
+  </script>
+
 </body>
 </html>
