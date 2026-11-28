@@ -3,54 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>القريات.. بوابة الشمال وأرض الخيرات | الجوف حكاية مكان</title>
+  <title>القريات | الجوف حكاية مكان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="sakaka.html">سكاكا</a></li>
-        <li><a href="dumat.html">دومة الجندل</a></li>
-        <li><a href="qurayyat.html" class="active">القريات</a></li>
-        <li><a href="tabarjal.html">طبرجل</a></li>
-        <li><a href="suwayr.html">صوير</a></li>
-      </ul>
+      <a href="index.html">الرئيسية</a>
+      <a href="sakaka.html">سكاكا</a>
+      <a href="dumat.html">دومة الجندل</a>
+      <a href="qurayyat.html" class="active">القريات</a>
+      <a href="tabarjal.html">طبرجل</a>
+      <a href="suwayr.html">صوير</a>
     </nav>
   </header>
 
-  <main>
-    <section class="city-intro">
-      <h1>القريات.. بوابة الشمال وأرض الخيرات</h1>
-      <h2>مقدمة:</h2>
+  <!-- الخلفية خلف الكلام -->
+  <section class="hero" style="background-image: url('qurayyat.JPEG');">
+    <div class="hero-overlay">
+      <h2>القريات..</h2>
+      <p>بوابة الشمال وارض الخيرات</p>
+      </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>بوابة الشمال الغربي وأرض الخيرات المتنوعة؛ تتميز بموقعها الحيوي والاستراتيجي العريق وتنوّعها بين الإرث التاريخي وموارد الأرض والزراعة.</p>
     </section>
 
-    <section class="landmarks">
-      <article class="landmark">
+    <!-- المعالم -->
+    <section class="landmarks-section">
+
+      <div class="landmark-box">
         <h3>قلعة كاف التاريخية:</h3>
-        <img src="kaf.JPEG" alt="قلعة كاف التاريخية">
         <p>على قمة تل صخري في قرية كاف الأثرية، تقف هذه القلعة الحجرية شاهدة على تاريخ المنطقة، بتصميمها الدفاعي الفريد وإطلالتها الواسعة على القرية القديمة.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>قصر المذهن:</h3>
-        <img src="madhin.JPEG" alt="قصر المذهن">
         <p>معلم تراثي بارز بُني من الحجارة البركانية السوداء، ويعكس جمال العمارة التقليدية في شمال المملكة وارتباط الإنسان ببيئته.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>خيرات الأرض والملح:</h3>
-        <img src="salt-qurayyat.JPEG" alt="خيرات الأرض والملح">
         <p>تشتهر القريات بانتشار مزارع الزيتون الواسعة إلى جانب استخراج الملح الطبيعي عالي الجودة، مما يجعلها نموذجاً لتنوع الموارد الطبيعية والزراعية.</p>
-      </article>
+      </div>
+
     </section>
+
+    <!-- آراء الناس -->
+    <section class="opinions-section">
+      <h2>آراء الزوار</h2>
+      <div class="opinions-ticker">
+        <div class="opinions-track" id="opinionsTrack"></div>
+      </div>
+    </section>
+
+    <!-- العودة إلى الصفحة الرئيسية -->
+    <div class="back-home">
+      <a href="index.html" class="btn-back">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود عرض الآراء المتحركة لمدينة القريات -->
+  <script>
+    const opinions = JSON.parse(localStorage.getItem('opinions_qurayyat')) || [];
+    const track = document.getElementById('opinionsTrack');
+
+    if (opinions.length > 0) {
+      const itemsToRender = opinions.length > 1 ? opinions.concat(opinions) : opinions;
+      itemsToRender.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'opinion-card';
+        card.innerHTML = '<h4>' + item.name + '</h4><p>' + item.text + '</p>';
+        track.appendChild(card);
+      });
+    }
+  </script>
+
 </body>
 </html>
