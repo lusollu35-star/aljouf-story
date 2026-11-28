@@ -3,54 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>دومة الجندل.. حين يتحدث التاريخ | الجوف حكاية مكان</title>
+  <title>دومة الجندل | الجوف حكاية مكان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="sakaka.html">سكاكا</a></li>
-        <li><a href="dumat.html" class="active">دومة الجندل</a></li>
-        <li><a href="qurayyat.html">القريات</a></li>
-        <li><a href="tabarjal.html">طبرجل</a></li>
-        <li><a href="suwayr.html">صوير</a></li>
-      </ul>
+      <a href="index.html">الرئيسية</a>
+      <a href="sakaka.html">سكاكا</a>
+      <a href="dumat.html" class="active">دومة الجندل</a>
+      <a href="qurayyat.html">القريات</a>
+      <a href="tabarjal.html">طبرجل</a>
+      <a href="suwayr.html">صوير</a>
     </nav>
   </header>
 
-  <main>
-    <section class="city-intro">
-      <h1>دومة الجندل.. حين يتحدث التاريخ</h1>
-      <h2>مقدمة:</h2>
+  <!-- الخلفية خلف الكلام -->
+  <section class="hero" style="background-image: url('dumat.JPEG');">
+    <div class="hero-overlay">
+      <h2>دومة الجندل..</h2>
+      <p>حيث يتحدث التاريخ</p>
+    </div>
+
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>واحدة من أقدم الحواضر التاريخية في الجزيرة العربية ومفترق طرق القوافل القديمة؛ تجمع بين هيبة القلاع وأصالة الإرث الإسلامي، وهدوء الطبيعة.</p>
     </section>
 
-    <section class="landmarks">
-      <article class="landmark">
+    <!-- المعالم -->
+    <section class="landmarks-section">
+
+      <div class="landmark-box">
         <h3>قلعة مارد:</h3>
-        <img src="marid.JPEG" alt="قلعة مارد">
         <p>تُعد قلعة مارد من أبرز المعالم التاريخية في دومة الجندل، وتقف فوق مرتفع صخري مطلة على المدينة القديمة. وتتميز بمبانيها الحجرية وأبراجها التي تعكس أهميتها التاريخية والدفاعية.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>مسجد عمر بن الخطاب رضي الله عنه:</h3>
-        <img src="omar-mosque.JPEG" alt="مسجد عمر بن الخطاب رضي الله عنه">
         <p>معلم إسلامي تاريخي يتميز بطرازه المعماري التقليدي ومئذنته الحجرية الفريدة، ويحتل مكانة بارزة بين المواقع التراثية في دومة الجندل.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>بحيرة دومة الجندل:</h3>
-        <img src="dumat-lake.JPEG" alt="بحيرة دومة الجندل">
         <p>مشهد مختلف يجمع بين المياه والصحراء، حيث توفر البحيرة مساحة للاستمتاع بالطبيعة والهدوء، وتُعد من أبرز الوجهات الطبيعية في المنطقة.</p>
-      </article>
+      </div>
+
     </section>
+
+    <!-- آراء الناس -->
+    <section class="opinions-section">
+      <h2>آراء الزوار</h2>
+      <div class="opinions-ticker">
+        <div class="opinions-track" id="opinionsTrack"></div>
+      </div>
+    </section>
+
+    <!-- العودة إلى الصفحة الرئيسية -->
+    <div class="back-home">
+      <a href="index.html" class="btn-back">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود عرض الآراء المتحركة لمدينة دومة الجندل -->
+<script>
+  const opinions = JSON.parse(localStorage.getItem('opinions_dumat')) || [];
+  const track = document.getElementById('opinionsTrack');
+  
+  if (opinions.length > 0) {
+    const itemsToRender = opinions.length > 1 ? opinions.concat(opinions) : opinions;
+    itemsToRender.forEach(function(item) {
+      const card = document.createElement('div');
+      card.className = 'opinion-card';
+      card.innerHTML = '<h4>' + item.name + '</h4><p>' + item.text + '</p>';
+      track.appendChild(card);
+    });
+  }
+</script>
+
 </body>
-</html> 
+
+</html>
