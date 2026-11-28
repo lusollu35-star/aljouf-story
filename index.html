@@ -7,53 +7,154 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html" class="active">الرئيسية</a></li>
-        <li><a href="sakaka.html">سكاكا</a></li>
-        <li><a href="dumat.html">دومة الجندل</a></li>
-        <li><a href="qurayyat.html">القريات</a></li>
-        <li><a href="tabarjal.html">طبرجل</a></li>
-        <li><a href="suwayr.html">صوير</a></li>
-      </ul>
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="sakaka.html">سكاكا</a>
+      <a href="dumat.html">دومة الجندل</a>
+      <a href="qurayyat.html">القريات</a>
+      <a href="tabarjal.html">طبرجل</a>
+      <a href="suwayr.html">صوير</a>
     </nav>
   </header>
 
+  <!-- الخلفية الرئيسية خلف الكلام -->
   <section class="hero" style="background-image: url('home.JPEG');">
-    <div class="hero-content">
-      <h1>الجوف | حكاية مكان</h1>
+    <div class="hero-overlay">
+      <h2>الجوف | حكاية مكان</h2>
       <p>رحلة بين التاريخ والطبيعة والتراث</p>
     </div>
   </section>
 
-  <main>
-    <section class="intro">
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>في شمال المملكة العربية السعودية، حيث تتعانق أصالة التاريخ مع جمال الطبيعة وتُحفظ في الحجارة حكايات الماضي، تقع منطقة الجوف؛ أرضٌ اجتمع فيها عبق التاريخ وعطاء الأرض. هنا قلاع تحكي قصص الزمن، وأحياء قديمة تحتفظ بملامح الحياة الأولى، وبحيرة تمنح الصحراء مشهداً مختلفاً، وحقول زيتون أصبحت جزءاً من هوية المكان.</p>
-      <p>أهلاً بك في الجوف؛ حيث لكل مدينة حكاية، ولكل معلم ذاكرة، ولكل طريق اكتشاف جديد.</p>
+      <p>أهلاً بك في الجوف؛ 
+      <br>حيث لكل مدينة حكاية، ولكل معلم ذاكرة، 
+      <br>ولكل طريق اكتشاف جديد.</p>
     </section>
 
-    <section class="cities">
-      <h2>اختر مدينتك واكتشف حكايتها</h2>
-      <div class="city-links">
-        <a href="sakaka.html">سكاكا</a>
-        <a href="dumat.html">دومة الجندل</a>
-        <a href="qurayyat.html">القريات</a>
-        <a href="tabarjal.html">طبرجل</a>
-        <a href="suwayr.html">صوير</a>
+    <!-- اختيار المدينة على شكل بوكسات -->
+    <section class="cities-section">
+      <h2 class="section-heading">اختر مدينتك واكتشف حكايتها:</h2>
+
+      <div class="cities-grid">
+
+        <a href="sakaka.html" class="city-box">
+          <img src="sakaka.jpg" alt="سكاكا">
+          <div class="city-box-content">
+            <h3>سكاكا</h3>
+            <p>قلب الجوف وحياة الزيتون</p>
+          </div>
+        </a>
+
+        <a href="dumat.html" class="city-box">
+          <img src="dumat.jpg" alt="دومة الجندل">
+          <div class="city-box-content">
+            <h3>دومة الجندل</h3>
+            <p>حين يتحدث التاريخ</p>
+          </div>
+        </a>
+
+        <a href="qurayyat.html" class="city-box">
+          <img src="qurayyat.jpg" alt="القريات">
+          <div class="city-box-content">
+            <h3>القريات</h3>
+            <p>بوابة الشمال وأرض الخيرات</p>
+          </div>
+        </a>
+
+        <a href="tabarjal.html" class="city-box">
+          <img src="tabarjal.jpg" alt="طبرجل">
+          <div class="city-box-content">
+            <h3>طبرجل</h3>
+            <p>واحة العطاء والطبيعة</p>
+          </div>
+        </a>
+
+        <a href="suwayr.html" class="city-box">
+          <img src="suwayr.jpg" alt="صوير">
+          <div class="city-box-content">
+            <h3>صوير</h3>
+            <p>عبق البادية ونقوش الزمن</p>
+          </div>
+        </a>
+
       </div>
     </section>
 
-    <section class="conclusion">
-      <h2>الخاتمة</h2>
+    <!-- الخاتمة -->
+    <section class="conclusion-section">
       <p>ليست الأماكن مجرد مواقع نزورها ثم نغادرها، فبعضها يترك في الذاكرة أثراً لا يمحوه الرحيل. والجوف واحدة من تلك الأماكن؛ أرض تحمل في حجارتها تاريخاً، وفي طبيعتها جمالاً، وفي تفاصيلها حكايات تستحق أن تُروى.</p>
-      <p><strong>الجوف | حكاية مكان... تاريخ يُروى، وطبيعة تُكتشف، وذاكرة لا تغيب.</strong></p>
+      <p class="conclusion-highlight">الجوف | حكاية مكان... 
+      <br>تاريخ يُروى، وطبيعة تُكتشف، وذاكرة لا تغيب.</p>
     </section>
+
+    <!-- نموذج شاركنا حكاية من الجوف -->
+    <section class="share-story-section">
+      <h2>شاركنا حكايه من الجوف</h2>
+      <p>هل زرت احد معالم الجوف؟ أخبرنا عن تجربتك وشاركنا الأماكن الذي تنصح الآخرين بزيارته.</p>
+
+      <form id="storyForm">
+        <div class="form-group">
+          <label for="visitorName">الاسم:</label>
+          <input type="text" id="visitorName" required>
+        </div>
+
+        <div class="form-group">
+          <label>اختر المدينة:</label>
+          <div class="radio-group">
+            <label><input type="radio" name="city" value="sakaka" required> سكاكا</label>
+            <label><input type="radio" name="city" value="dumat"> دومة الجندل</label>
+            <label><input type="radio" name="city" value="qurayyat"> القريات</label>
+            <label><input type="radio" name="city" value="tabarjal"> طبرجل</label>
+            <label><input type="radio" name="city" value="suwayr"> صوير</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="visitorStory">تجربتك:</label>
+          <textarea id="visitorStory" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">إرسال</button>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </section>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود حفظ الرأي وتوجيهه للمدينة المختارة -->
+  <script>
+    document.getElementById('storyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('visitorName').value.trim();
+      const city = document.querySelector('input[name="city"]:checked').value;
+      const story = document.getElementById('visitorStory').value.trim();
+
+      if (!name || !city || !story) return;
+
+      const storageKey = 'opinions_' + city;
+      const existingOpinions = JSON.parse(localStorage.getItem(storageKey)) || [];
+      existingOpinions.push({ name: name, text: story });
+      localStorage.setItem(storageKey, JSON.stringify(existingOpinions));
+
+      document.getElementById('formMessage').textContent = 'تمت إضافة رأيك بنجاح إلى صفحة المدينة المختارة!';
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
