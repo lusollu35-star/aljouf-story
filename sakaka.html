@@ -3,54 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سكاكا.. قلب الجوف وحياة الزيتون | الجوف حكاية مكان</title>
+  <title>سكاكا | الجوف حكاية مكان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="sakaka.html" class="active">سكاكا</a></li>
-        <li><a href="dumat.html">دومة الجندل</a></li>
-        <li><a href="qurayyat.html">القريات</a></li>
-        <li><a href="tabarjal.html">طبرجل</a></li>
-        <li><a href="suwayr.html">صوير</a></li>
-      </ul>
+      <a href="index.html">الرئيسية</a>
+      <a href="sakaka.html" class="active">سكاكا</a>
+      <a href="dumat.html">دومة الجندل</a>
+      <a href="qurayyat.html">القريات</a>
+      <a href="tabarjal.html">طبرجل</a>
+      <a href="suwayr.html">صوير</a>
     </nav>
   </header>
 
-  <main>
-    <section class="city-intro">
-      <h1>سكاكا.. قلب الجوف وحياة الزيتون</h1>
-      <h2>مقدمة:</h2>
+  <!-- الخلفية خلف الكلام -->
+  <section class="hero" style="background-image: url('sakaka.JPEG');">
+    <div class="hero-overlay">
+      <h2>سكاكا..</h2>
+      <p>قلب الجوف وحياة الزيتون</p>
+      </div>
+
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>تُعدّ سكاكا قلب الجوف النابض وعاصمتها الإدارية وعاصمة الزيتون فيها؛ مدينةٌ يلتقي فيها إيقاع الحياة المعاصرة بعبق التاريخ الضارب في القدم.</p>
     </section>
 
-    <section class="landmarks">
-      <article class="landmark">
+    <!-- المعالم -->
+    <section class="landmarks-section">
+
+      <div class="landmark-box">
         <h3>قلعة زعبل:</h3>
-        <img src="zaabal.JPEG" alt="قلعة زعبل">
         <p>على مرتفع صخري في مدينة سكاكا، تقف قلعة زعبل شامخة، وكأنها تراقب المدينة وتحفظ أسرار تاريخها. تتميز بأبراجها الحجرية وموقعها المرتفع الذي منحها أهمية دفاعية قديماً.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>أعمدة الرجاجيل:</h3>
-        <img src="rajajil.JPEG" alt="أعمدة الرجاجيل">
         <p>في موقع أثري مميز جنوب سكاكا، تنتصب مجموعات من الأعمدة الحجرية التي تعود إلى عصور ما قبل التاريخ، وما زالت تحمل أسئلة أثرية حول الغرض من تشييدها، لتكون واحدة من أكثر المواقع إثارة للاهتمام في المنطقة.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>بئر سيسرا:</h3>
-        <img src="sisra.JPEG" alt="بئر سيسرا">
         <p>من الشواهد القديمة على ارتباط الإنسان بالمياه، يتميز البئر بتصميمه المحفور في الصخر، ويعكس جانباً من طرق الاستفادة من المياه في العصور السابقة.</p>
-      </article>
+      </div>
+
     </section>
+
+    <!-- آراء الناس -->
+    <section class="opinions-section">
+      <h2>آراء الزوار</h2>
+      <div class="opinions-ticker">
+        <div class="opinions-track" id="opinionsTrack"></div>
+      </div>
+    </section>
+
+    <!-- العودة إلى الصفحة الرئيسية -->
+    <div class="back-home">
+      <a href="index.html" class="btn-back">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود عرض الآراء المتحركة لمدينة سكاكا -->
+<script>
+  const opinions = JSON.parse(localStorage.getItem('opinions_sakaka')) || [];
+  const track = document.getElementById('opinionsTrack');
+  
+  if (opinions.length > 0) {
+    const itemsToRender = opinions.length > 1 ? opinions.concat(opinions) : opinions;
+    itemsToRender.forEach(function(item) {
+      const card = document.createElement('div');
+      card.className = 'opinion-card';
+      card.innerHTML = '<h4>' + item.name + '</h4><p>' + item.text + '</p>';
+      track.appendChild(card);
+    });
+  }
+</script>
+
 </body>
+
 </html>
