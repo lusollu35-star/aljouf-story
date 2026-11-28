@@ -3,54 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صوير.. عبق البادية ونقوش الزمن | الجوف حكاية مكان</title>
+  <title>صوير | الجوف حكاية مكان</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- الهيدر وشريط التنقل -->
   <header>
-    <a href="index.html" class="logo">الجوف | حكاية مكان</a>
+    <h1 class="site-title">الجوف | حكاية مكان</h1>
     <nav>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="sakaka.html">سكاكا</a></li>
-        <li><a href="dumat.html">دومة الجندل</a></li>
-        <li><a href="qurayyat.html">القريات</a></li>
-        <li><a href="tabarjal.html">طبرجل</a></li>
-        <li><a href="suwayr.html" class="active">صوير</a></li>
-      </ul>
+      <a href="index.html">الرئيسية</a>
+      <a href="sakaka.html">سكاكا</a>
+      <a href="dumat.html">دومة الجندل</a>
+      <a href="qurayyat.html">القريات</a>
+      <a href="tabarjal.html">طبرجل</a>
+      <a href="suwayr.html" class="active">صوير</a>
     </nav>
   </header>
 
-  <main>
-    <section class="city-intro">
-      <h1>صوير.. عبق البادية ونقوش الزمن</h1>
-      <h2>مقدمة:</h2>
+  <!-- الخلفية خلف الكلام -->
+  <section class="hero" style="background-image: url('suwayr.JPEG');">
+    <div class="hero-overlay">
+      <h2>صوير..</h2>
+      <p>عبق الباديه ونقوش الزمان</p>
+      </div>
+  </section>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- المقدمة -->
+    <section class="intro-section">
       <p>امتداد شرقي يحمل ذاكرة الإنسان الأول؛ يجمع بين عمق الاكتشافات الأثرية العريقة، وهدوء البادية وأوديتها الربيعية، ونقوش الزمن المحفورة على الصخر.</p>
     </section>
 
-    <section class="landmarks">
-      <article class="landmark">
+    <!-- المعالم -->
+    <section class="landmarks-section">
+
+      <div class="landmark-box">
         <h3>قرية الشويحطية الأثرية:</h3>
-        <img src="shuwayhitiyah.JPEG" alt="قرية الشويحطية الأثرية">
         <p>تحتضن صوير موقع الشويحطية الأثري الذي يُعدّ أقدم موقع للاستيطان البشري في المملكة والجزيرة العربية، حيث تعود شواهده إلى أكثر من مليون سنة، مما يمنح صوير مكانة تاريخية استثنائية لا تضاهى.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>المواقع الأثرية والنقوش الصخرية:</h3>
-        <img src="rock-inscriptions.JPEG" alt="المواقع الأثرية والنقوش الصخرية">
         <p>تزخر جبال وكهوف صوير —مثل جبل برنس— بواجهات صخرية تحمل كتابات ثمودية ورسوماً قديمة، إلى جانب آبار حجرية منحوتة في الصخر —مثل آبار قصر الخراب وصوير— تروي قصص القوافل العابرة وحياة البادية قديماً.</p>
-      </article>
+      </div>
 
-      <article class="landmark">
+      <div class="landmark-box">
         <h3>السهول والأودية الربيعية:</h3>
-        <img src="suwayr-valleys.JPEG" alt="السهول والأودية الربيعية">
         <p>تتميز صوير بطبيعتها الصحراوية الخلابة وأوديتها التي تتحول في مواسم الأمطار والربيع إلى بساط أخضر يأسر الأنظار، لتكون مقصداً لعشاق الطبيعة والرحلات البرية.</p>
-      </article>
+      </div>
+
     </section>
+
+    <!-- آراء الناس -->
+    <section class="opinions-section">
+      <h2>آراء الزوار</h2>
+      <div class="opinions-ticker">
+        <div class="opinions-track" id="opinionsTrack"></div>
+      </div>
+    </section>
+
+    <!-- العودة إلى الصفحة الرئيسية -->
+    <div class="back-home">
+      <a href="index.html" class="btn-back">العودة إلى الصفحة الرئيسية</a>
+    </div>
+
   </main>
 
+  <!-- الفوتر -->
   <footer>
     <p>الجوف | حكاية مكان © 2026</p>
   </footer>
+
+  <!-- كود عرض الآراء المتحركة لمدينة صوير -->
+  <script>
+    const opinions = JSON.parse(localStorage.getItem('opinions_suwayr')) || [];
+    const track = document.getElementById('opinionsTrack');
+
+    if (opinions.length > 0) {
+      const itemsToRender = opinions.length > 1 ? opinions.concat(opinions) : opinions;
+      itemsToRender.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'opinion-card';
+        card.innerHTML = '<h4>' + item.name + '</h4><p>' + item.text + '</p>';
+        track.appendChild(card);
+      });
+    }
+  </script>
+
 </body>
 </html>
